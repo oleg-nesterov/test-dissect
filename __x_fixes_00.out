@@ -57,3 +57,14 @@ FILE: x_fixes_00.c
   78:29  s_func2          --r   f FUNC6                            bad type
   77:6                    def   f caller4                          void ( ... )
   77:22  caller4          --r   f s_func2                          void ( ... )
+  83:8                    def   s AO                               
+  84:9                    def   s AI                               
+  84:18                   def   m AI.iary                          int [1]
+  84:29                   def   m AO.oary                          struct AI [1][1]
+  85:3                    def   v av                               struct AO
+  85:3                    -w-   v av                               struct AO
+  86:3   av               -w-   m AO.oary                          struct AI [1][1]
+  86:14  av               -w-   m AI.iary                          int [1]
+  86:24  av               -r-   v av                               struct AO
+  86:27  av               -r-   m AO.oary                          struct AI [1][1]
+  86:38  av               -r-   m AI.iary                          int [1]

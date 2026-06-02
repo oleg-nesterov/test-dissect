@@ -76,3 +76,12 @@ void caller3(void) { s_func1(); }
 static void s_func2(void);
 void caller4(void) { s_func2(); }
 static void s_func2(void) { FUNC6(); }
+
+// --------------------------------------------------------
+// sparse/dissect: fix parsing of array designated initializers
+
+struct AO {
+ struct AI { int iary[1]; } oary[1][1];
+} av = {
+ .oary[0][0].iary[0] = av.oary[0][0].iary[0],
+};
