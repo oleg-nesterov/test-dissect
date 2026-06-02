@@ -1,0 +1,24 @@
+
+FILE: 7_forward.c
+
+   1:6                    def   f f1                               void ( ... )
+   3:6   f1               r--   f func                             void ( ... )
+  13:8                    def   s TT                               
+  13:20                   def   s T                                
+  13:28                   def   m T.x                              int
+  13:30                   def   m T.y                              int
+  13:32                   def   m T.z                              int
+  13:37                   def   m TT.t                             struct T
+   5:2   f1               -w-   v tt                               struct TT
+   5:5   f1               -w-   m TT.t                             struct T
+   5:7   f1               -w-   m T.x                              int
+   6:2   f1               -w-   v tt                               struct TT
+   6:5   f1               -w-   m TT.t                             struct T
+   6:7   f1               -w-   m T.y                              int
+   8:2   f1               -w-   v bad                              bad type
+   8:6   f1               -w-   m ?.xx                             bad type
+  13:42                   def   v tt                               struct TT
+  15:6                    def   f f2                               void ( ... )
+  17:2   f2               -w-   v tt                               struct TT
+  17:5   f2               -w-   m TT.t                             struct T
+  17:7   f2               -w-   m T.z                              int

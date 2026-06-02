@@ -1,0 +1,59 @@
+x_fixes_00.c:60:14: error: undefined identifier 'bad'
+x_fixes_00.c:60:14: error: bad constant expression type
+
+FILE: x_fixes_00.c
+
+   4:5                    def   v sd_d                             int
+   4:5                    -w-   v sd_d                             int
+   4:12  sd_d             -r-   v SD_strong                        bad type
+   6:5                    def   v sd_u                             int
+   6:5                    -w-   v sd_u                             int
+   6:12  sd_u             -r-   v SD_strong                        bad type
+  22:5                    def   v R                                int
+  22:8                    def   v W                                int
+  24:6                    def   f test_pp_pos                      void ( ... )
+  27:6   test_pp_pos      -w-   v W                                int
+  28:16  test_pp_pos      -r-   v R                                int
+  42:6                    def   f test_inline                      void ( ... )
+  37:21                   def   f i_func2                          void *( ... )
+  33:20                   def   f i_func1                          void ( ... )
+  35:2   i_func1          --r   f unknown                          bad type
+  39:9   i_func2          r--   f i_func1                          void ( ... )
+  44:2   test_inline      --r   f i_func2                          void *( ... )
+  48:6                    def   E E_1                              unsigned int
+  48:12                   def   e E_1.X_1                          unsigned int enum E_1
+  48:17                   def   e E_1.Y_1                          unsigned int enum E_1
+  48:24                   def   v e_1                              unsigned int enum E_1
+  50:6                    def   E E_2                              unsigned int
+  50:12                   def   e E_2.X_2                          unsigned int enum E_2
+  50:17                   def   e E_2.Y_2                          unsigned int enum E_2
+  51:8                    ---   e E_2.Y_2                          unsigned int enum E_2
+  51:13                   def   v e_2                              int
+  51:13                   -w-   v e_2                              int
+  51:19  e_2              -r-   e E_2.X_2                          unsigned int enum E_2
+  53:6                    def   E :e_3                             unsigned int
+  53:8                    def   e :e_3.X_3                         unsigned int enum :e_3
+  53:13                   def   e :e_3.Y_3                         unsigned int enum :e_3
+  53:19                   def   v e_3                              unsigned int enum :e_3
+  55:8                    def   e X_4                              unsigned int enum <noident>
+  55:13                   def   e Y_4                              unsigned int enum <noident>
+  56:8                    ---   e X_4                              unsigned int enum <noident>
+  56:13                   def   v e_4                              int
+  61:8                    ---   v bad                              bad type
+  61:13                   def   v e_4                              bad type
+  65:6                    def   f caller1                          void ( ... )
+  66:13                   def   f i_func3                          void ( ... )
+  66:29  i_func3          --r   f FUNC3                            bad type
+  65:22  caller1          --r   f i_func3                          void ( ... )
+  70:6                    def   f caller2                          void ( ... )
+  68:20                   def   f i_func4                          void ( ... )
+  68:36  i_func4          --r   f FUNC4                            bad type
+  70:22  caller2          --r   f i_func4                          void ( ... )
+  72:13                   def   f s_func1                          void ( ... )
+  72:29  s_func1          --r   f FUNC5                            bad type
+  74:6                    def   f caller3                          void ( ... )
+  74:22  caller3          --r   f s_func1                          void ( ... )
+  78:13                   def   f s_func2                          void ( ... )
+  78:29  s_func2          --r   f FUNC6                            bad type
+  77:6                    def   f caller4                          void ( ... )
+  77:22  caller4          --r   f s_func2                          void ( ... )

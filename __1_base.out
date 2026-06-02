@@ -1,0 +1,189 @@
+
+FILE: 1_base.c
+
+   1:8                    def   s T                                
+   2:9                    def   s I                                
+   3:8                    def   m I.p                              int *
+   3:11                   def   m I.i                              int
+   4:13                   def   m I.r                              struct T *
+   5:4                    def   m T.t                              struct I
+   7:7                    def   m T.p                              int *
+   7:10                   def   m T.i                              int
+   8:12                   def   m T.r                              struct T *
+  10:3                    def   v V                                struct T
+  10:7                    def   v P                                struct T *
+  10:10                   def   v A                                struct T [2]
+  14:7                    def   f f                                void *( ... )
+  14:9   f                def . v q                                int
+  16:9   f                def . v pf                               void ( * )( ... )
+  16:22  f                def . v pf1                              void ( * )( ... )
+  17:6   f                def . v a                                int [0]
+  17:12  f                def . v aa                               int *[0]
+  17:20  f                def . v pp                               int **
+  17:25  f                def . v p                                int *
+  17:29  f                def . v q                                int *
+  17:33  f                def . v r                                int *
+  17:36  f                def . v i                                int
+  17:39  f                def . v j                                int
+  17:42  f                def . v k                                int
+  17:45  f                def . v l                                int
+  19:2   f                --- . v i                                int
+  20:2   f                -w- . v i                                int
+  21:2   f                -w- . v i                                int
+  21:6   f                -r- . v j                                int
+  23:4   f                -m- . v i                                int
+  24:2   f                -w- . v i                                int
+  24:6   f                -m- . v j                                int
+  26:3   f                --- . v i                                int
+  27:2   f                -w- . v p                                int *
+  27:7   f                m-- . v i                                int
+  29:3   f                --w . v p                                int *
+  30:3   f                -mw . v p                                int *
+  32:2   f                -w- . v i                                int
+  32:7   f                --r . v p                                int *
+  33:2   f                -w- . v i                                int
+  33:7   f                --w . v p                                int *
+  35:4   f                -rw . v p                                int *
+  36:4   f                -rw . v p                                int *
+  36:8   f                -r- . v i                                int
+  37:4   f                -rw . v p                                int *
+  37:9   f                --r . v q                                int *
+  39:4   f                -mw . v p                                int *
+  40:4   f                -mw . v p                                int *
+  40:9   f                -r- . v i                                int
+  41:4   f                -mw . v p                                int *
+  41:10  f                --r . v q                                int *
+  43:3   f                -w- . v a                                int [0]
+  44:2   f                -w- . v a                                int [0]
+  45:2   f                -w- . v i                                int
+  45:7   f                -r- . v a                                int [0]
+  46:2   f                -w- . v i                                int
+  46:6   f                -r- . v a                                int [0]
+  48:4   f                -w- . v a                                int [0]
+  48:8   f                -r- . v i                                int
+  49:2   f                -w- . v j                                int
+  49:8   f                -r- . v a                                int [0]
+  49:12  f                -r- . v i                                int
+  51:3   f                --- . v i                                int
+  52:2   f                -w- . v p                                int *
+  52:7   f                m-- . v i                                int
+  53:5   f                m-- . v i                                int
+  54:2   f                -w- . v j                                int
+  54:9   f                r-- . v i                                int
+  56:3   f                --w . v pp                               int **
+  56:8   f                -r- . v p                                int *
+  57:4   f                -rw . v pp                               int **
+  57:9   f                -r- . v i                                int
+  57:14  f                -r- . v p                                int *
+  59:6   f                -rr . v pp                               int **
+  59:11  f                -r- . v i                                int
+  59:16  f                -r- . v j                                int
+  61:3   f                --- . v pp                               int **
+  61:9   f                --- . v i                                int
+  62:2   f                -rw . v q                                int *
+  62:5   f                --r . v pp                               int **
+  62:11  f                m-- . v i                                int
+  64:5   f                --m . v p                                int *
+  65:5   f                -mm . v p                                int *
+  66:7   f                --m . v pp                               int **
+  68:4   f                --w . v p                                int *
+  71:2   f                ---   v V                                struct T
+  71:4   f                ---   m T.i                              int
+  72:2   f                ---   v V                                struct T
+  72:4   f                ---   m T.t                              struct I
+  72:6   f                ---   m I.i                              int
+  74:2   f                -w-   v V                                struct T
+  74:4   f                -w-   m T.i                              int
+  75:2   f                -m-   v V                                struct T
+  75:4   f                -m-   m T.t                              struct I
+  75:6   f                -m-   m I.p                              int *
+  77:6   f                -r-   v V                                struct T
+  77:8   f                -r-   m T.t                              struct I
+  77:10  f                -r-   m I.i                              int
+  78:8   f                -m-   v V                                struct T
+  78:10  f                -m-   m T.p                              int *
+  80:3   f                -r-   v V                                struct T
+  80:5   f                --w   m T.p                              int *
+  81:5   f                -m-   v V                                struct T
+  81:7   f                -mw   m T.p                              int *
+  82:5   f                -r-   v V                                struct T
+  82:7   f                --m   m T.p                              int *
+  84:7   f                -r-   v V                                struct T
+  84:9   f                --r   m T.p                              int *
+  85:8   f                -w-   v V                                struct T
+  85:10  f                -wr   m T.p                              int *
+  87:2   f                --w   v P                                struct T *
+  87:5   f                -w-   m T.i                              int
+  88:6   f                --r   v P                                struct T *
+  88:9   f                -r-   m T.i                              int
+  90:7   f                --r   v P                                struct T *
+  90:10  f                --r   m T.p                              int *
+  91:3   f                --r   v P                                struct T *
+  91:6   f                --w   m T.p                              int *
+  93:2   f                --r   v P                                struct T *
+  93:5   f                --w   m T.r                              struct T *
+  93:8   f                -w-   m T.t                              struct I
+  93:10  f                -w-   m I.i                              int
+  94:6   f                -r-   v V                                struct T
+  94:8   f                --r   m T.r                              struct T *
+  94:11  f                -r-   m T.t                              struct I
+  94:13  f                -r-   m I.i                              int
+  96:4   f                --r   v P                                struct T *
+  96:7   f                --r   m T.r                              struct T *
+  96:10  f                -r-   m T.t                              struct I
+  96:12  f                --w   m I.p                              int *
+  97:4   f                --r   v P                                struct T *
+  97:7   f                --m   m T.r                              struct T *
+  97:10  f                -m-   m T.t                              struct I
+  97:12  f                -mw   m I.p                              int *
+  99:9   f                -r- . v p                                int *
+ 100:7   f                -w- . v i                                int
+ 102:7   f                r--   v V                                struct T
+ 102:9   f                r--   m T.i                              int
+ 103:7   f                -r-   v P                                struct T *
+ 103:10  f                r--   m T.i                              int
+ 105:7   f                -r-   v V                                struct T
+ 105:9   f                -r-   m T.r                              struct T *
+ 105:12  f                r--   m T.t                              struct I
+ 106:7   f                --r   v P                                struct T *
+ 106:10  f                -r-   m T.r                              struct T *
+ 106:13  f                r--   m T.t                              struct I
+ 108:3   f                --w . v pp                               int **
+ 109:4   f                --r . v pp                               int **
+ 110:5   f                -rr . v p                                int *
+ 111:5   f                --r . v p                                int *
+ 112:6   f                --m . v p                                int *
+ 113:6   f                -mr . v p                                int *
+ 114:8   f                -mm . v p                                int *
+ 116:5   f                -wr . v p                                int *
+ 117:5   f                --m . v p                                int *
+ 118:9   f                --r . v p                                int *
+ 120:2   f                --- . v a                                int [0]
+ 121:6   f                r-- . v a                                int [0]
+ 122:2   f                -w- . v a                                int [0]
+ 123:3   f                -w- . v a                                int [0]
+ 124:2   f                -w- . v a                                int [0]
+ 125:6   f                -r- . v a                                int [0]
+ 126:7   f                -r- . v a                                int [0]
+ 128:4   f                -r- . v aa                               int *[0]
+ 129:8   f                -r- . v aa                               int *[0]
+ 132:13                   def   f mod_get                          void ( ... )
+ 134:9   mod_get          def . s MOD                              
+ 136:10  mod_get          def . s REF                              
+ 136:20  mod_get          def . m REF.cnt                          int
+ 136:27  mod_get          def . m MOD.ref                          struct REF [0]
+ 137:5   mod_get          def . v mod                              struct MOD *
+ 139:14  mod_get          --r . v mod                              struct MOD *
+ 139:19  mod_get          m-- . m MOD.ref                          struct REF [0]
+ 139:26  mod_get          m-- . m REF.cnt                          int
+ 140:20  mod_get          --r . v mod                              struct MOD *
+ 140:25  mod_get          r-- . m MOD.ref                          struct REF [0]
+ 140:32  mod_get          r-- . m REF.cnt                          int
+ 142:14  mod_get          --r . v mod                              struct MOD *
+ 142:19  mod_get          m-- . m MOD.ref                          struct REF [0]
+ 143:20  mod_get          --r . v mod                              struct MOD *
+ 143:25  mod_get          r-- . m MOD.ref                          struct REF [0]
+ 145:14  mod_get          -r- . v mod                              struct MOD *
+ 145:19  mod_get          m-- . m MOD.ref                          struct REF [0]
+ 146:20  mod_get          -r- . v mod                              struct MOD *
+ 146:25  mod_get          r-- . m MOD.ref                          struct REF [0]

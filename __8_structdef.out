@@ -1,0 +1,29 @@
+
+FILE: 8_structdef.c
+
+   1:8                    def   s T1                               
+   2:6                    def   m T1.t1                            int
+   9:11                   def   v t1                               struct T1
+  28:8                    def   s T2                               
+  29:11                   def   s T2:t2                            
+  29:17                   def   m T2:t2.x                          int
+  29:22                   def   m T2.t2                            struct T2:t2
+  10:12                   def   v t2                               struct T2 *
+  11:11                   def   v t3                               struct T3
+  13:6                    def   f f                                void ( ... )
+  15:3   f                --w   v t2                               struct T2 *
+  15:6   f                -w-   m T2.*                             struct T2
+  15:6   f                -w-   m T2:t2.*                          struct T2:t2
+  15:8   f                -r-   v t1                               struct T1
+  17:2   f                -w-   v t3                               struct T3
+  17:5   f                -w-   m T3.*                             struct T3
+  21:29  f                -w- . m ?.a                              int
+  23:11  f                def . s I1                               
+  23:20  f                def . m I1.a                             int
+  23:22  f                def . m I1.b                             int
+  23:30  f                -w- . m I1.*                             struct I1
+  25:11  f                def . s I2                               
+  25:20  f                def . m I2.a                             int
+  25:22  f                def . m I2.b                             int
+  25:32  f                -w- . m I2.a                             int
+  29:28                   def   v nodup                            struct T2

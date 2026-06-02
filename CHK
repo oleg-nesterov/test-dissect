@@ -1,0 +1,13 @@
+#!/bin/sh
+
+EXE=$1; shift
+
+for C in $*; do
+	D=`dirname $C`
+	B=`basename $C`
+	N=${B%%.c}
+	O="__$N.out"
+
+	$EXE -DCHK -ftabstop=1 $C >| .o/$O 2>&1 && diff -u $D/$O .o/$O ||
+		{ echo "ERR!! $O failed.";  }
+done

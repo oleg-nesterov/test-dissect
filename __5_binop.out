@@ -1,0 +1,41 @@
+
+FILE: 5_binop.c
+
+   3:6                    def   f tst                              void ( ... )
+   1:8                    def   s T                                
+   1:16                   def   m T.x                              int
+   5:12  tst              def . v p                                struct T *
+   6:6   tst              def . v i                                int
+   6:10  tst              def . v q                                int *
+   8:2   tst              -rm . v p                                struct T *
+   8:4   tst              -r- . v i                                int
+   8:7   tst              -m-   m T.x                              int
+   9:7   tst              -r- . v i                                int
+   9:11  tst              -rr . v p                                struct T *
+   9:15  tst              -r-   m T.x                              int
+  10:3   tst              -rw . v p                                struct T *
+  10:7   tst              -rw . v p                                struct T *
+  10:11  tst              -w-   m ?.t                              bad type
+  12:6   tst              -r- . v p                                struct T *
+  12:11  tst              r-- . v i                                int
+  13:12  tst              r-- . v p                                struct T *
+  14:8   tst              --- . v p                                struct T *
+  16:2   tst              -rw . v p                                struct T *
+  16:5   tst              --r . v q                                int *
+  16:8   tst              -w-   m T.x                              int
+  18:2   tst              -rw . v p                                struct T *
+  18:5   tst              r-- . v i                                int
+  18:13  tst              -w-   m T.*                              struct T
+  20:8   tst              -w- . v p                                struct T *
+  20:13  tst              m-- . v i                                int
+  21:7   tst              -r- . v p                                struct T *
+  21:13  tst              r-- . v i                                int
+  21:20  tst              r--   v j                                bad type
+  22:3   tst              --- . v p                                struct T *
+  22:9   tst              --- . v i                                int
+  22:16  tst              ---   v j                                bad type
+  24:3   tst              --- . v p                                struct T *
+  25:7   tst              -r- . v p                                struct T *
+  26:4   tst              -m- . v p                                struct T *
+  28:4   tst              -w- . v p                                struct T *
+  29:8   tst              -w- . v p                                struct T *

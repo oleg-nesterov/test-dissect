@@ -1,0 +1,28 @@
+
+FILE: 4_func.c
+
+   1:8                    def   s T                                
+   1:16                   def   m T.a                              int
+   1:18                   def   m T.b                              int
+   3:13                   def   v pf                               struct T *( * )( ... )
+   5:6                    def   f tst                              void ( ... )
+   7:6   tst              def . v i                                int
+  10:2   tst              --r   f f                                struct T *( ... )
+  10:5   tst              r-- . v i                                int
+  10:9   tst              -w-   m T.a                              int
+  12:2   tst              --r   v pf                               struct T *( * )( ... )
+  12:6   tst              r-- . v i                                int
+  12:10  tst              -w-   m T.a                              int
+  13:4   tst              --r   v pf                               struct T *( * )( ... )
+  13:9   tst              r-- . v i                                int
+  13:13  tst              -w-   m T.a                              int
+  15:11  tst              ---   v pf                               struct T *( * )( ... )
+  15:15  tst              -r-   v k                                bad type
+  15:19  tst              r-- . v i                                int
+  15:23  tst              -w-   m T.a                              int
+  17:6   tst              r--   f f                                struct T *( ... )
+  18:7   tst              r--   f f                                struct T *( ... )
+  20:3   tst              -wr   v pf                               struct T *( * )( ... )
+  20:8   tst              r--   f f                                struct T *( ... )
+  20:12  tst              r-- . v i                                int
+  20:16  tst              -w-   m T.a                              int

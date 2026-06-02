@@ -1,0 +1,52 @@
+
+FILE: 9_new.c
+
+   1:8                    def   s :var1                            
+   3:7                    def   m :var1.x                          int
+   5:3                    def   v var1                             struct :var1
+   5:3                    -w-   v var1                             struct :var1
+   7:2   var1             -w-   m :var1.?                          bad type
+  10:6                    def   f f1                               void ( ... )
+  12:9   f1               def . s :x                               
+  13:10  f1               def . s :x:ptr                           
+  14:8   f1               def . m :x:ptr.mem                       int
+  15:6   f1               def . m :x.ptr                           struct :x:ptr *
+  16:4   f1               def . v x                                struct :x
+  18:2   f1               -r- . v x                                struct :x
+  18:4   f1               --w . m :x.ptr                           struct :x:ptr *
+  18:9   f1               -w- . m :x:ptr.mem                       int
+  22:8                    def   s :var2                            
+  24:7                    def   m :var2.x                          int
+  25:7                    def   m :var2.y                          int
+  27:6                    def   m :var2.z                          int
+  28:3                    def   v var2                             struct :var2
+  28:3                    -w-   v var2                             struct :var2
+  29:5   var2             -w-   m :var2.x                          int
+  30:2   var2             -w-   m :var2.z                          int
+  36:6                    def   f func1                            void ( ... )
+  36:12  func1            def . f fptr                             void ( ... )
+  37:6                    def   f func2                            void ( ... )
+  37:19  func2            ---   f extf                             void ( ... )
+  37:12  func2            def . f fptr                             void ( ... )
+  38:6                    def   f func3                            void ( ... )
+  38:27  func3            ---   f extf                             void ( ... )
+  38:33  func3            def . f fptr                             void ( ... )
+  39:6                    def   f func4                            void ( ... )
+  39:12  func4            def . f fptr                             void ( ... )
+  41:6                    def   f call                             void ( ... )
+  44:2   call             --r . f ff                               void ( ... )
+  46:10  call             def . v fp                               void ( [usertype] * )( ... )
+  47:2   call             --r . v fp                               void ( [usertype] * )( ... )
+  48:4   call             --r . v fp                               void ( [usertype] * )( ... )
+  50:2   call             --r   f extf                             void ( ... )
+  51:4   call             --r   f extf                             void ( ... )
+  52:4   call             ---   f extf                             void ( ... )
+  54:2   call             --r   f func1                            void ( ... )
+  55:4   call             --r   f func1                            void ( ... )
+  56:4   call             ---   f func1                            void ( ... )
+  58:2   call             --r   f badf                             bad type
+  59:4   call             --r   f badf                             bad type
+  60:4   call             ---   f badf                             bad type
+  63:9   call             ---   f extf                             void ( ... )
+  63:15  call             def . f to1                              void ( ... )
+  64:2   call             --r . f to1                              void ( ... )

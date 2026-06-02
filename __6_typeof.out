@@ -1,0 +1,41 @@
+
+FILE: 6_typeof.c
+
+   1:8                    def   s T                                
+   1:16                   def   m T.x                              int
+   1:21                   def   v _t                               struct T
+   3:8                    def   s Q                                
+   3:19                   ---   v _t                               struct T
+   3:23                   def   m Q.q                              struct T
+   3:28                   def   v _q                               struct Q
+   5:6                    def   f t1                               void ( ... )
+   7:10  t1               ---   v _t                               struct T
+   7:14  t1               def . v p                                struct T *
+   8:9   t1               --- . v p                                struct T *
+   8:13  t1               def . v t                                struct T **
+  10:4   t1               --r . v t                                struct T **
+  10:8   t1               -w-   m T.x                              int
+  13:6                    def   f t2                               void ( ... )
+  15:10  t2               ---   v _q                               struct Q
+  15:14  t2               def . v pq                               struct Q *
+  17:2   t2               --w . v pq                               struct Q *
+  17:6   t2               -w-   m Q.q                              struct T
+  17:8   t2               -w-   m T.x                              int
+  23:6                    def   f t3                               void ( ... )
+  20:8   t3               ---   v _t                               struct T
+  25:2   t3               --r   f f1                               struct T *( ... )
+  25:8   t3               -w-   m T.x                              int
+  21:9   t3               ---   v _q                               struct Q
+  26:2   t3               --r   f f2                               struct Q *( ... )
+  26:8   t3               -w-   m Q.q                              struct T
+  26:10  t3               -w-   m T.x                              int
+  29:6                    def   f t4                               void ( ... )
+  31:13  t4               def . v p                                struct T **
+  33:10  t4               --- . v p                                struct T **
+  34:9   t4               --- . v p                                struct T **
+  35:10  t4               --- . v p                                struct T **
+  36:11  t4               --- . v p                                struct T **
+  38:11  t4               --- . v p                                struct T **
+  38:15  t4               ---   m T.x                              int
+  39:12  t4               --- . v p                                struct T **
+  39:16  t4               ---   m T.x                              int

@@ -1,0 +1,99 @@
+
+FILE: 3_cptr.c
+
+   1:6                    def   f f                                void ( ... )
+   3:9   f                def . s T                                
+   3:19  f                def . m T.p                              void *
+   3:34  f                def . m T.cp                             void const *
+   3:40  f                def . v t1                               struct T
+   3:45  f                def . v pt                               struct T *
+   4:6   f                def . v i                                int
+   4:10  f                def . v p                                int *
+   5:12  f                def . v ca                               int const [0]
+   5:19  f                def . v ci                               int
+   5:24  f                def . v cp                               int const *
+   5:30  f                def . v cpp                              int const **
+   7:7   f                r-- . v i                                int
+   8:2   f                -w- . v cp                               int const *
+   8:8   f                r-- . v i                                int
+   9:3   f                --w . v cpp                              int const **
+   9:10  f                r-- . v i                                int
+  11:2   f                -w- . v p                                int *
+  11:6   f                m-- . v ca                               int const [0]
+  12:2   f                -w- . v cp                               int const *
+  12:7   f                r-- . v ca                               int const [0]
+  14:2   f                -w- . v cp                               int const *
+  14:8   f                r-- . v t1                               struct T
+  15:2   f                -w- . v cp                               int const *
+  15:8   f                r-- . v t1                               struct T
+  15:11  f                r-- . m T.p                              void *
+  17:2   f                -w- . v p                                int *
+  17:7   f                -r- . v pt                               struct T *
+  17:11  f                m-- . m T.cp                             void const *
+  18:2   f                -w- . v cp                               int const *
+  18:8   f                -r- . v pt                               struct T *
+  18:12  f                r-- . m T.p                              void *
+  20:2   f                -w- . v t1                               struct T
+  20:5   f                -w- . m T.cp                             void const *
+  20:11  f                r-- . v i                                int
+  22:2   f                -w- . v cp                               int const *
+  22:7   f                r-- . v ca                               int const [0]
+  24:10  f                --- . v cp                               int const *
+  24:19  f                r-- . v i                                int
+  26:2   f                -w- . v p                                int *
+  26:6   f                -w- . v cp                               int const *
+  26:12  f                r-- . v i                                int
+  27:2   f                -w- . v cp                               int const *
+  27:7   f                -w- . v p                                int *
+  27:12  f                m-- . v i                                int
+  29:2   f                -w- . v cp                               int const *
+  29:7   f                -r- . v p                                int *
+  33:6                    def   f f1                               void ( ... )
+  37:6   f1               def . v i                                int
+  35:9   f1               def . s Q                                
+  35:19  f1               def . m Q.p                              void *
+  35:34  f1               def . m Q.cp                             void const *
+  40:3   f1               def . v t1                               struct Q
+  40:3   f1               -w- . v t1                               struct Q
+  40:10  f1               -w- . m Q.p                              void *
+  40:11  f1               m-- . v i                                int
+  41:3   f1               def . v t2                               struct Q
+  41:3   f1               -w- . v t2                               struct Q
+  41:11  f1               -w- . m Q.cp                             void const *
+  41:17  f1               r-- . v i                                int
+  44:7                    def   f r1                               void *( ... )
+  46:10  r1               m--   v X                                bad type
+  49:13                   def   f r2                               void const *( ... )
+  51:10  r2               r--   v X                                bad type
+  55:6                    def   f ai                               void ( ... )
+  57:8   ai               def . v a                                void *[0]
+  57:8   ai               -w- . v a                                void *[0]
+  60:8   ai               m--   v A1                               bad type
+  63:14  ai               def . v ac                               void const *[0]
+  63:14  ai               -w- . v ac                               void const *[0]
+  64:6   ai               r--   v A2                               bad type
+  65:6   ai               r--   v A3                               bad type
+  69:6                    def   f ccc                              void ( ... )
+  71:6   ccc              def . v i                                int
+  71:10  ccc              def . v p                                int *
+  71:24  ccc              def . v cp                               int const *
+  73:10  ccc              r-- . v i                                int
+  75:7   ccc              r-- . v i                                int
+  76:13  ccc              r-- . v i                                int
+  78:13  ccc              r-- . v i                                int
+  79:18  ccc              r-- . v i                                int
+  81:2   ccc              -w- . v cp                               int const *
+  81:12  ccc              r-- . v i                                int
+  82:2   ccc              -w- . v p                                int *
+  82:11  ccc              m-- . v i                                int
+  85:5                    def   v arr                              int [0]
+  88:6                    def   f afck                             void ( ... )
+  90:2   afck             --r   f af                               void ( ... )
+  91:3   afck             m--   v arr                              int [0]
+  92:3   afck             r--   v arr                              int [0]
+  93:3   afck             m--   v arr                              int [0]
+  94:3   afck             r--   v arr                              int [0]
+  95:3   afck             m--   v arr                              int [0]
+  97:2   afck             -w-   v qqq                              bad type
+  97:8   afck             m--   v arr                              int [0]
+  98:6   afck             r--   v arr                              int [0]

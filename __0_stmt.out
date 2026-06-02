@@ -1,0 +1,45 @@
+
+FILE: 0_stmt.c
+
+   1:6                    def   f tst                              void ( ... )
+   3:6   tst              def . v a                                int [0]
+   3:11  tst              def . v i                                int
+   3:14  tst              def . v j                                int
+   4:8   tst              def . v pl                               void *
+   4:8   tst              -w- . v pl                               void *
+   5:8   tst              def . v cp                               void *
+   8:6   tst              -w- . v i                                int
+   8:14  tst              r-- . v a                                int [0]
+   9:4   tst              -r- . v a                                int [0]
+  10:7   tst              -r- . v i                                int
+  12:15  tst              def . v cp                               void const *
+  13:3   tst              -w- . v cp                               void const *
+  13:9   tst              r-- . v j                                int
+  16:9   tst              r-- . v a                                int [0]
+  18:10  tst              -r- . v i                                int
+  20:4   tst              -r- . v j                                int
+  22:10  tst              --- . v a                                int [0]
+  23:8   tst              -m-   v k                                bad type
+  30:8   tst              --r . v pl                               void *
+  33:14  tst              --- . v cp                               void *
+  33:18  tst              def . v c                                void *
+  34:3   tst              -r-   v B                                bad type
+  35:3   tst              ---   v C                                bad type
+  36:4   tst              -w- . v c                                void *
+  36:9   tst              m--   v D                                bad type
+  38:21  tst              --- . v cp                               void *
+  39:4   tst              def . v c                                void const *
+  39:4   tst              -w- . v c                                void const *
+  40:7   tst              r-- . v i                                int
+  41:3   tst              -r-   v B                                bad type
+  42:3   tst              ---   v C                                bad type
+  43:4   tst              -w- . v c                                void const *
+  43:9   tst              r--   v D                                bad type
+  45:7   tst              -w- . v cp                               void *
+  46:7   tst              m-- . v i                                int
+  47:3   tst              -r-   v B                                bad type
+  48:3   tst              ---   v C                                bad type
+  49:4   tst              -w- . v cp                               void *
+  49:10  tst              m--   v D                                bad type
+  52:5   tst              ---   v A                                bad type
+  53:9   tst              -r-   v B                                bad type
