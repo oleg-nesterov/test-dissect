@@ -68,3 +68,26 @@ FILE: x_fixes_00.c
   86:24  av               -r-   v av                               struct AO
   86:27  av               -r-   m AO.oary                          struct AI [1][1]
   86:38  av               -r-   m AI.iary                          int [1]
+  99:8                    def   s FMS_O                            
+  94:8                    def   s FMS_S                            
+  92:7                    def   s FMS_U                            
+  92:19                   def   m FMS_U.m1                         int
+  92:23                   def   m FMS_U.m2                         int
+  95:13                   def   m FMS_S.m1                         int
+  95:13                   def   m FMS_S.m2                         int
+  96:6                    def   m FMS_S.m3                         int
+ 100:14                   def   m FMS_O.m1                         int
+ 100:14                   def   m FMS_O.m2                         int
+ 100:14                   def   m FMS_O.m3                         int
+ 101:3                    def   v fms_o                            struct FMS_O
+ 101:3                    -w-   v fms_o                            struct FMS_O
+ 101:14  fms_o            -w-   m FMS_O.m3                         int
+ 101:23  fms_o            -w-   m FMS_O.m1                         int
+ 103:13                   def   v fms_u                            union FMS_U
+ 103:13                   -w-   v fms_u                            union FMS_U
+ 103:24  fms_u            -w-   m FMS_U.m1                         int
+ 107:8                    def   s NO_FMS_S                         
+ 108:14                   def   m NO_FMS_S.m                       int
+ 109:3                    def   v no_fms_s                         struct NO_FMS_S
+ 109:3                    -w-   v no_fms_s                         struct NO_FMS_S
+ 109:17  no_fms_s         -w-   m NO_FMS_S.m                       int

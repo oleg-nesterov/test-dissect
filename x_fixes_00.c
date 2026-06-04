@@ -85,3 +85,25 @@ struct AO {
 } av = {
  .oary[0][0].iary[0] = av.oary[0][0].iary[0],
 };
+
+// --------------------------------------------------------
+// sparse/dissect: fix missing definitions for unnamed members of named types
+
+union FMS_U { int m1, m2; };
+
+struct FMS_S {
+	union FMS_U;
+	int m3;
+};
+
+struct FMS_O {
+	struct FMS_S;
+} fms_o = { .m3 = 0, .m1 = 0 };
+
+union FMS_U fms_u = { .m1 = 0 };
+
+// Avoid unnecessary def's,
+// base->ident == sym->ident helps due to deanon
+struct NO_FMS_S {
+	union { int m; };
+} no_fms_s = { .m = 0, };
