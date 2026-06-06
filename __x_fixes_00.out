@@ -81,7 +81,10 @@ FILE: x_fixes_00.c
  100:14                   def   m FMS_O.m3                         int
  101:3                    def   v fms_o                            struct FMS_O
  101:3                    -w-   v fms_o                            struct FMS_O
+ 101:14  fms_o            -w-   m FMS_S.m3                         int
  101:14  fms_o            -w-   m FMS_O.m3                         int
+ 101:23  fms_o            -w-   m FMS_S.m1                         int
+ 101:23  fms_o            -w-   m FMS_U.m1                         int
  101:23  fms_o            -w-   m FMS_O.m1                         int
  103:13                   def   v fms_u                            union FMS_U
  103:13                   -w-   v fms_u                            union FMS_U
